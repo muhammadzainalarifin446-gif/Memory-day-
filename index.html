@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memory Day — Vintage Scrapbook</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  background:radial-gradient(circle at top,#3e2f1c,#1c140c);
+  font-family:'Poppins',sans-serif;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+.book{
+  width:94vw;
+  max-width:430px;
+  height:84vh;
+  perspective:2200px;
+}
+
+.page{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:
+    url("https://www.transparenttextures.com/patterns/paper-fibers.png"),
+    linear-gradient(135deg,#f7f1e6,#e7dcc7);
+  border-radius:20px;
+  padding:22px;
+  box-shadow:0 25px 50px rgba(0,0,0,.45);
+  transform-origin:left;
+  transform-style:preserve-3d;
+  transition:transform 1s ease;
+}
+
+.page::before{
+  content:"";
+  position:absolute;
+  inset:14px;
+  border:2px dashed rgba(80,60,40,.25);
+  border-radius:16px;
+}
+
+.flipped{transform:rotateY(-180deg);}
+
+h1,h2{
+  font-family:'Playfair Display',serif;
+  color:#3b2b1a;
+}
+
+.page-number{
+  position:absolute;
+  bottom:12px;
+  right:16px;
+  font-size:12px;
+  opacity:.5;
+}
+
+/* ===== COVER FOTO ===== */
+.cover{
+  background:
+    linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.55)),
+    url("foto1.jpg");
+  background-size:cover;
+  background-position:center;
+  color:#fff;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+/* ===== NOTE PAPER ===== */
+.note{
+  background:#fff1c9;
+  padding:16px;
+  border-radius:24px 8px 22px 8px;
+  box-shadow:0 12px 24px rgba(0,0,0,.3);
+  transform:rotate(-1.5deg);
+  margin-top:12px;
+}
+
+/* ===== PHOTO + TAPE ===== */
+.photo-wrap{
+  position:relative;
+  margin:16px 0;
+}
+
+.photo{
+  width:100%;
+  max-height:230px;
+  object-fit:contain;
+  background:#fff;
+  border:6px solid #fff;
+  box-shadow:0 10px 22px rgba(0,0,0,.35);
+  transform:rotate(-2deg);
+}
+
+.tape{
+  position:absolute;
+  width:90px;
+  height:40px;
+  background:url("https://i.imgur.com/9QZ7ZyF.png") center/contain no-repeat;
+  opacity:.9;
+}
+
+.tape.left{top:-12px;left:20px;transform:rotate(-12deg);}
+.tape.right{top:-10px;right:20px;transform:rotate(10deg);}
+
+/* ===== STICKERS ===== */
+.sticker{
+  position:absolute;
+  width:60px;
+  height:60px;
+  background-size:contain;
+  background-repeat:no-repeat;
+  opacity:.95;
+  pointer-events:none;
+}
+
+.flower{background-image:url("https://i.imgur.com/8Km9tLL.png");}
+.star{background-image:url("https://i.imgur.com/LR2Q9zC.png");}
+.heart{background-image:url("https://i.imgur.com/Jp7YQzN.png");}
+.clip{background-image:url("https://i.imgur.com/wO5Y3kE.png");}
+.tape-sticker{background-image:url("https://i.imgur.com/9QZ7ZyF.png");}
+
+.hint{
+  position:absolute;
+  bottom:12px;
+  color:#fff;
+  font-size:12px;
+  opacity:.7;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+<div class="book">
+
+<!-- COVER -->
+<div class="page cover">
+  <div class="sticker flower" style="top:18px;left:20px"></div>
+  <div class="sticker star" style="top:60px;right:26px"></div>
+  <div class="sticker tape-sticker" style="bottom:30px;left:30px"></div>
+  <h1>💌🌷Memory Day🌷💌</h1>
+  <p>your in my life👩🏻‍❤️‍👨🏻</p>
+  <div class="page-number">1</div>
+</div>
+
+<div class="page">
+  <div class="sticker heart" style="top:18px;right:24px"></div>
+  <div class="sticker clip" style="bottom:40px;left:20px"></div>
+  <h2>Assalamualaikum sayangg 🫶🏼✨🤍</h2>
+  <div class="note">NANTI DIBACA PAS KAMU LAGI SENDIRIAN YAHH!!!</div>
+  <div class="page-number">2</div>
+</div>
+
+<div class="page">
+  <div class="sticker flower" style="top:20px;left:20px"></div>
+  <div class="sticker star" style="bottom:30px;right:20px"></div>
+  <p>Foto yang paling kamu suka.😍🐣</p>
+  <div class="photo-wrap">
+    <div class="tape left"></div>
+    <div class="tape right"></div>
+    <img src="foto1.jpg" class="photo">
+  </div>
+  <div class="page-number">3</div>
+</div>
+
+<div class="page">
+  <div class="sticker tape-sticker" style="top:18px;right:22px"></div>
+  <div class="sticker heart" style="bottom:30px;left:24px"></div>
+  <div class="note">
+    Dari banyak manusia di dunia,
+    kamu adalah rumah buat aku pulang.
+  </div>
+  <img src="foto3.jpg" class="photo">
+  </div>
+  <div class="page-number">4</div>
+</div>
+
+<div class="page">
+  <div class="sticker flower" style="top:20px;left:20px"></div>
+  <div class="sticker clip" style="top:60px;right:20px"></div>
+  <h2>Moment ❤️‍🔥💐🌙</h2>
+  <div class="photo-wrap">
+    <div class="tape left"></div>
+    <div class="tape right"></div> 
+ <div class="note">
+    Benda ini mungkin sederhana, tapi bagi ku ini begitu sangat berarti💝
+  </div>
+    <img src="foto2.jpg" class="photo">
+  </div>
+  <div class="page-number">5</div>
+</div>
+
+<div class="page">
+  <div class="sticker star" style="bottom:26px;right:26px"></div>
+  <h2>Special couple Dates 🎂</h2>
+  <div class="note">
+    Zainal— 08 • 09 • 2006<br>
+    Nurul— 10 • 10 • 2004
+  </div>
+  <img src="foto5.jpg" class="photo">
+  </div>
+  <img src="foto6.jpg" class="photo">
+  </div>
+  <div class="page-number">6</div>
+</div>
+
+<div class="page">
+  <div class="sticker heart" style="top:20px;left:20px"></div>
+  <h2>Distance 🫂🌍</h2>
+  <div class="photo-wrap">
+    <div class="tape left"></div>
+    <div class="tape right"></div>
+    <div class="note">
+    Kita memang LDR, Tapi soal rasa ndaa pernah jauh👩🏻‍❤️‍👨🏻✨
+  </div>
+    <img src="foto7.jpg" class="photo">
+  </div>
+  <div class="page-number">7</div>
+</div>
+
+<div class="page">
+  <div class="sticker flower" style="top:18px;right:22px"></div>
+  <div class="note">
+    Kalau suatu hari kamu lagi badmood, buka ini lagi,
+    semoga kamu ngerasa…
+    disayang, ditemani, dan ndaa ngerasaa sendirian yaa sayangg,
+    disini ada akuu🫶🏼🥰
+    KITA BUKAN CUMA LAMA TAPI SELAMANYAA
+    LOVEE UU MOREE MOREE BABYY😘😘💗🌷
+    Aku selalu ada di sini 🤍
+  </div>
+  <img src="foto4.jpg" class="photo">
+  </div>
+  <div class="page-number">8</div>
+</div>
+
+</div>
+
+<div class="hint">👉 Tap layar untuk buka halaman</div>
+
+<script>
+const music=document.getElementById("bgMusic");
+let started=false;
+document.addEventListener("click",()=>{
+  if(!started){music.play();started=true;}
+});
+
+const pages=document.querySelectorAll(".page");
+let current=0;
+pages.forEach((p,i)=>p.style.zIndex=pages.length-i);
+
+document.addEventListener("click",()=>{
+  if(current<pages.length){
+    pages[current].classList.add("flipped");
+    current++;
+  }else{
+    pages.forEach(p=>p.classList.remove("flipped"));
+    current=0;
+  }
+});
+</script>
+
+</body>
+</html>
